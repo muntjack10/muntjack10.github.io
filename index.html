@@ -1,793 +1,201 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MOTY 2025</title>
-    <style>
-        :root {
-            --color-bg-primary: #f1f5f9;
-            --color-bg-secondary: #ffffff;
-            --color-border: #cbd5e1;
-            --color-text-primary: #1e293b;
-            --color-text-secondary: #64748b;
-            --color-accent: #3b82f6;
-            --color-winner: #10b981;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --color-bg-primary: #0f172a;
-                --color-bg-secondary: #1e293b;
-                --color-border: #334155;
-                --color-text-primary: #f1f5f9;
-                --color-text-secondary: #94a3b8;
-                --color-accent: #60a5fa;
-                --color-winner: #34d399;
-            }
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: var(--color-bg-primary);
-            color: var(--color-text-primary);
-            padding: 5px;
-            overflow-x: auto;
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .header h1 {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .bracket-container {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            min-width: max-content;
-            padding: 5px;
-        }
-
-        .bracket-side {
-            display: flex;
-            gap: 30px;
-            align-items: center;
-        }
-
-        .round {
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-            min-height: 800px;
-        }
-
-        .round-label {
-            text-align: center;
-            font-weight: 700;
-            font-size: 1.2rem;
-            color: var(--color-text-secondary);
-            margin-bottom: 15px !important;
-            margin-top: 0;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-       .round.r16 .round-label {
-            margin-bottom: -20px !important;
-            }
-
-        .round.round.qf .round-label {
-        margin-bottom: -180px !important;
-        }
-
-        .match {
-            background: var(--color-bg-secondary);
-            border: 2px solid var(--color-border);
-            border-radius: 8px;
-            margin: 40px 0;
-            min-width: 140px;
-            overflow: hidden;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-         .round.r16 .match {
-            background: var(--color-bg-secondary);
-            border: 2px solid var(--color-border);
-            border-radius: 8px;
-            margin-top: 1px;
-            margin: 30px 0;
-            min-width: 140px;
-            overflow: hidden;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-         .round.qf .match {
-            background: var(--color-bg-secondary);
-            border: 2px solid var(--color-border);
-            border-radius: 8px;
-            margin: 190px 0;
-            min-width: 140px;
-            overflow: hidden;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .round.r16 .match,
-        .round.qf .match,
-        .round.sf .match,
-        .final-match .match {
-            min-width: 180px;
-        }
-
-        .match:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-
-        .team {
-            padding: 4px 3px !important;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 2px !important;
-            border-bottom: 1px solid var(--color-border);
-            cursor: pointer;
-            transition: background 0.2s ease;
-        }
-        .round.r32 .match {
-         margin: 4px 0 !important;
-        }
-        .round.r32 .team {
-            flex-direction: row !important;
-            align-items: center !important;
-            gap: 0 !important;
-            padding: 2px 4px !important;
-            justify-content: flex-start !important;
-        }
-
-        .round.r32 .team-content {
-            flex-direction: column;
-            text-align: left;
-            align-items: flex-start !important;
-            flex: 1;
-            min-width: 10px;
-            gap: 0 !important
-        }
-
-        .round.r32 .team-image {
-            margin-right: 0px;
-            margin-bottom: 0;
-        }
-
-        .round.r32 .team-score {
-            margin-top: 0 !important;
-            flex-shrink: 0 ;
-            min-width: 18px !important ;
-            justify-content: flex-start !important;
-            gap: 0px !important;
-            padding: 0 0 0 0 !important;
-            margin: 0 !important;
-            line-height: 1 !important
-        }
-
-        .team:last-child {
-            border-bottom: none;
-        }
-
-        .team:hover {
-            background: var(--color-bg-primary);
-        }
-
-        .team.winner {
-            background: rgba(16, 185, 129, 0.1);
-            font-weight: 600;
-        }
-
-        .team.loser {
-            opacity: 1;
-        }
-
-        .team-name {
-            flex: 1;
-            font-size: 0.75rem;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .round.r32 .team-name {
-            margin-top: 0 !important;
-            padding-top: 0 !important;
-            line-height: 1;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            text-align: left;
-            font-size: 0.8rem;
-        }
-
-        .team-image {
-            object-fit: cover;
-            border-radius: 4px;
-            margin-right: 0px !important;
-            margin-bottom: 0 !important;
-            border: 1px solid var(--color-border);
-        }
-
-        .round.r32 .team-image {
-            width: 60px;
-            height: 60px;
-            flex-shrink: 0;
-        }
-
-        .round.r16 .team-image {
-            width: 110px;
-            height: 110px;
-        }
-
-        .round.qf .team-image {
-            width: 140px;
-            height: 140px;
-        }
-
-        .round.sf .team-image {
-            width: 170px;
-            height: 170px;
-        }
-
-        .final-match .team-image {
-            width: 190px;
-            height: 190px;
-        }
-
-        .team-content {
-            display: flex;
-            align-items: flex-start;
-            flex: 1;
-            gap: 0 !important;
-            min-width: 50px;
-        }
-
-        .team-score {
-            font-weight: 700;
-            font-size: 1.1rem;
-            min-width: 28px !important;
-            padding-left: 0px !important;
-            margin-left: 0 !important;
-            text-align: left;
-            color: var(--color-accent);
-            gap: 0px
-        }
-
-        .team.winner .team-score {
-            color: var(--color-winner);
-        }
-
-        .final-container {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 40px;
-        }
-
-        .final-match {
-            position: relative;
-        }
-
-        .final-label {
-            text-align: center;
-            font-weight: 700;
-            font-size: 1.2rem;
-            color: var(--color-accent);
-            margin-bottom: 15px;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-        }
-
-        .champion-badge {
-            text-align: center;
-            margin-top: 15px;
-            padding: 10px;
-            background: linear-gradient(135deg, #fbbf24, #f59e0b);
-            color: #78350f;
-            font-weight: 700;
-            border-radius: 8px;
-            text-transform: uppercase;
-            font-size: 0.875rem;
-            letter-spacing: 0.05em;
-        }
-
-        .controls {
-            text-align: center;
-            margin-top: 30px;
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 12px 24px;
-            background: var(--color-accent);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            font-size: 0.9rem;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
-        }
-
-        .btn:active {
-            transform: translateY(0);
-        }
-
-        .export-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-        }
-
-        .export-overlay.active {
-            display: flex;
-        }
-
-        .spinner {
-            border: 4px solid rgba(255, 255, 255, 0.3);
-            border-top: 4px solid white;
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .team {
-        padding: 8px 8px !important;
-        gap: 0  !important;
-        justify-content: flex-start !important;
-        }
-
-        .team-content {
-        justify-content: flex-start !important;
-        gap: 0px !important;
-        }
-
-        .team-score {
-        font-size: 1.3rem !important;
-        min-width: 20px !important;
-        padding: 0px 4px !important;
-        margin: 0 !important;
-        line-height: 1 !important;
-        }
-
-        .round.r16 .match,
-        .round.r32 .match,
-        .round.qf {
-        min-width: 100px !important;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOTY 26 final vote</title>
+<meta name="description" content="A ballot page for the final of a meme tournament, Meme of the Year 2025 (MOTY 26). Voters pick a first choice and an optional second choice from four finalist memes, stamped like a paper ballot. Below sits the full knockout bracket from the round of 32 with every score, like a sports tournament draw.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a pub-quiz final with a straight face; loud title, tidy ballot.
+   IDEA: a paper ballot card you stamp, above a printed tournament draw.
+   PICTURE: the four finalists as big cards that take a red 1ST / ink 2ND stamp.
+   COLOUR and TYPE: lassi yellow band, cola red accent, near-black ink; Anton (meme Impact) + Archivo.
+   LAYOUT: yellow title band, ballot grid, submit bar, then the scrolling bracket. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf8,#121110);--card:light-dark(#fff,#1d1b17);--ink:light-dark(#151412,#f4f1e8);--mut:light-dark(#5d5a52,#aaa598);--line:light-dark(#e4e0d4,#36332c);--y:#ffc72c;--r:#e2261d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,.an{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;letter-spacing:.01em}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.hint{color:var(--mut);font-size:14px;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-    <div class="header">
-        <h1>🏆 MOTY 2025</h1>
 
-    <div class="bracket-container" id="bracket"></div>
+<style>
+.top{background:var(--y);color:#151412;padding-bottom:clamp(20px,3vw,36px)}
+.top h1{font-size:clamp(60px,10vw,120px);line-height:.9;margin:0;text-transform:uppercase}
+.top p{margin:10px 0 0;font-size:17px;max-width:62ch}
+@media(min-width:960px){.top .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 48px;align-items:end}.top h1{grid-row:span 2}.top .sub{margin:0}}
+.top .sub{font-weight:800;font-size:clamp(18px,2.4vw,24px);margin-top:6px}
+</style>
+<header class="band top"><div class="in">
+  <h1>MOTY 26</h1>
+  <p class="sub">Meme of the Year 2025 · the final four</p>
+  <p>The semi-finals and the final are settled in one vote. Stamp your favourite as <b>1st</b> and, if you like, a runner-up as <b>2nd</b>. A 1st choice is worth 2 points and a 2nd choice 1 point; most points takes the crown.</p>
+</div></header>
 
-    <div id="exportOverlay" class="export-overlay">
-        <div style="text-align: center; color: white;">
-            <div class="spinner"></div>
-            <p style="margin-top: 20px; font-weight: 600;">Generating high-resolution image...</p>
-        </div>
-    </div>
+<style>
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,20px);margin-top:18px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.c{position:relative;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .2s}
+.c.s1{border-color:var(--r);transform:translateY(-3px)}.c.s2{border-color:var(--ink)}
+.pic{display:block;width:100%;aspect-ratio:1;border:0;padding:0;border-radius:9px;overflow:hidden;background:#000;cursor:zoom-in}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.c h3{margin:2px 2px 0;font-size:17px;line-height:1.2}
+.path{margin:0 2px;font-size:13px;color:var(--mut);line-height:1.4}
+.rk{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}
+.rk button{min-height:44px;border-radius:9px;border:2px solid var(--line);background:transparent;font-weight:800;cursor:pointer}
+.rk button[aria-pressed=true][data-r="1"]{background:var(--r);border-color:var(--r);color:#fff}
+.rk button[aria-pressed=true][data-r="2"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.stamp{position:absolute;top:22px;right:18px;font:400 clamp(26px,3.4vw,40px)/1 Anton,Impact,sans-serif;padding:4px 10px 2px;border:4px solid;border-radius:8px;transform:rotate(-12deg) scale(1.4);opacity:0;pointer-events:none;background:rgb(255 255 255/.88);transition:transform .25s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.c.s1 .st1,.c.s2 .st2{opacity:1;transform:rotate(-12deg) scale(1)}
+.st1{color:var(--r)}.st2{color:#151412}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:20px;padding:14px;border-radius:14px;background:var(--card);border:2px solid var(--line)}
+#go{min-height:48px;padding:0 26px;border-radius:10px;border:0;background:var(--r);color:#fff;font-weight:800;font-size:17px;cursor:pointer}
+#go:disabled{opacity:.45;cursor:not-allowed}
+#st{flex:1 1 240px;margin:0;font-size:15px}
+.shut .rk,.shut .bar{display:none}
+</style>
+<main class="band"><div class="in" id="ballot">
+  <h2>Cast your vote</h2>
+  <p class="hint">Tap a picture to see it full size. Tap a choice again to clear it.</p>
+  <div class="grid" id="cards"></div>
+  <div class="bar">
+    <button id="go" disabled>Cast my vote</button>
+    <p id="st" role="status">Pick a 1st choice, and a 2nd if you like.</p>
+  </div>
+  <p class="hint" style="margin-top:10px">Votes go to a private sheet only the organiser can see. One vote each, please: voting again from the same browser replaces your earlier vote.</p>
+</div></main>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+.draw{background:light-dark(#f1efe7,#191814)}
+.scroll{overflow-x:auto;margin-top:16px;padding-bottom:8px;scroll-snap-type:x proximity}
+.br{display:grid;grid-template-columns:repeat(3,170px) 210px repeat(3,170px);gap:16px;min-width:1290px}
+.col{display:flex;flex-direction:column}
+.col h4{margin:0 0 8px;font-size:13px;color:var(--mut);text-align:center;font-weight:600}
+.ms{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.t{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:4px 8px 4px 4px;border:0;background:none;font-size:13px;text-align:left;cursor:zoom-in}
+.t+.t{border-top:1px solid var(--line)}
+.t img{width:40px;height:40px;object-fit:cover;border-radius:4px;flex:none}
+.big .t img{width:52px;height:52px}
+.t span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t b{font-variant-numeric:tabular-nums;color:var(--mut)}
+.t.w{background:color-mix(in srgb,var(--y) 26%,transparent);font-weight:600}.t.w b{color:var(--ink)}
+.rs .t{flex-direction:row-reverse;text-align:right;padding:4px 4px 4px 8px}
+.mid .ms{justify-content:center;gap:14px}
+.ff{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:6px}
+.ff button{border:0;padding:0;background:none;cursor:zoom-in}
+.ff img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}
+.champ{border:2px dashed var(--mut);border-radius:10px;padding:14px 10px;text-align:center;font-size:14px;color:var(--mut)}
+.champ.on{border:3px solid var(--y);color:var(--ink);background:var(--card)}
+.champ img{width:100%;border-radius:6px;margin-top:6px}
+</style>
+<section class="band draw"><div class="in">
+  <h2>The road to the final</h2>
+  <p class="hint">Every match so far, with vote counts. Scroll sideways on a small screen; tap any meme to enlarge it.</p>
+  <div class="scroll"><div class="br" id="br"></div></div>
+</div></section>
 
-    <script>
-        const IMAGE_MAPPING = {
-            "long day.jpg": "1E_og14xMAnoMcnEFC1aQtmZchmkgFrXd",
-            "sea monkeys.jpg": "1fiJkS4HjERBCuXuVJnRs-8sRWRNHfgnH",
-            "shampoo pig.jpeg": "1y4PFFsh08e9R7NtmzHV_aKjnGnPSl2-e",
-            "snoopy mug.jpg": "10Igy5f46D-Lp2ff4P-Xn6n1ejfMnUSzm",
-            "woke left.jpg": "1vDUxbW9B8nuY0-piYi_HTCsjX9aqFhDm",
-            "butter dog.jpeg": "1aaxuyvHsrFqw_Mv7z4eUhggnZ0yA7Mgc",
-            "de cuckstoel.jpeg": "16RHP77UTNo0wzGk_gLFgQstjuVt4Haun",
-            "dice roll.jpeg": "1kccqsjVUJ0CDz0fyBqk6VIac5TERsBgO",
-            "four beers.jpg": "1lsOiv3vAj1ow98k3_bi16-l88Z-hCnnr",
-            "hostage spongebob.jpg": "10Q2HUIk5f8wiz7x81p5kX3re_Znrhah5",
-            "lassi fantasy.jpg": "18fHWBjxSItK1HAzLuofX-9GLJkQ6e2-z",
-            "new slur.jpg": "17btORIaJD5LBR4CA47Me5ji_kiA-qgfg",
-            "sedan hussein.jpeg": "1t-tAB1TGA4l6188ZXCgWRyh3tR9MJvBV",
-            "cover letter.jpeg": "1pgoomTbkQFGqS070BbpapM0ndxOXNmqa",
-            "google streetview.jpeg": "1u7fQBjUApl6UJQy5SFmjvdE9QHDLbS7c",
-            "milf cereal.jpg": "11BF2bPDI4MNXrxxKsF3JEo3OOwYbiwaG",
-            "moon denial.jpg": "1YK4P6MB5XaoK6NyCcPhcBkaQPzEsUuA8",
-            "peppa cerdo.jpeg": "1d0cpJhbLzytXjsgxaCpll9uLpqD5Bglx",
-            "snack time.jpeg": "1xx0t2dpLR1sJKFyP0eeWAt_y4XCL2ONB",
-            "soup sucks.jpg": "1DzVuDkQ8TdtiTFi5LeulsLHbzPuQ7wLA",
-            "spongebob in boston.jpg": "1D1FaMKxdbj6a0-QVS99DsLnvrdkHx2Jm",
-            "suicide tea.jpeg": "1-zfERFTp4HRmvipy5H9zoXcOx6xrjQLU",
-            "trust your gut.jpg": "1M2QRMAYfFrCWzw5JgNrfcoZ6W7KymFvX",
-            "birthday cat.jpg": "1UvksD9O1XBoHAD2gXN6JXoj0r0VGOql1",
-            "blue garfield.jpg": "13ldIs4vQDQmYLbTxzqf37rfyb0r49Zg-",
-            "come outside.jpeg": "1AQzZRd0vk7y5xMqomCQUBiMLeIYFwD-J",
-            "gay cables.jpeg": "1YEnd23V4FQvJCcQVkF6Eo44chttsJGW-",
-            "happy q4.jpeg": "1EE-Nyzs9-AL-WUJs4mz6sY7awzwzGGsc",
-            "hijab tank.jpg": "1t0BC22mZgYFieopV9pCuoJFJKvoghzc_",
-            "ibuprofen cat.jpeg": "1W6Mg86SeNMTSh78ItsqlF6I4WgvW72-p",
-            "ice age.jpeg": "1xLk2veyOXbxNC99KIgILD4uFHQouQB5S",
-            "jimbos dad.jpeg": "1sHIKaSqx9uKqWLe9XEfJc_1PAzVoA28l",
-            "kebab animal.jpg": "12qqfDp2cIZZCxHRMUAbNMYtQp3TEFAvi",
-            "monsters shooting.jpg": "1BinnhAamq7DYzpjHFJ3TWFTYAR59ugZj",
-            "role play.jpg": "1ZSrMv1hsqKAXdDZFLHze5uXij7tquJ3K",
-            "alpha male.jpg": "1cXb_8dt-2vVcx8A7pHik6hgebI4RpkE5",
-            "cave diving.jpeg": "18WMlMlPnHT9pzOJ56Ma8-8tlWiPXGgLn",
-            "classic rock.jpeg": "1_gUdJjcxm1-ZJqqSr6kZYv8R4BQDWoJ2",
-            "delivery weather.jpeg": "1PjikFPOw_kwXMPWsrRxr40iXLOrHQQQh",
-            "family friendly.jpeg": "1tle3XdO1SMdLaKj8UxlkcuG87SrdB6Wd",
-            "financial solution.jpeg": "1mO1-6YNn6cQLR2Fep-04JkO-qLOKthZd",
-            "piss glass.jpeg": "1SZFMtWb3Wu0YB5DbBP0uMQr4emYgIt-l",
-            "british culture.jpg": "1hXPsIchEAtV3aSd5SCBeWzWXPN9Njyjd",
-            "elefun funeral.jpeg": "1Hwzir9bM6VmwAyc-gqVBftwS7sHtKMf_",
-            "macron yugiyoh.jpg": "1A_KFRH6vFNXSAkVRhqvgLphPWl5zRewD",
-            "my son.png": "1AlGypm0F6APKa0NC1uiadUjKTV2zjPCz",
-            "no gf.jpeg": "1SpBIsbH2lcK3VIjxnC3d1UNR_P0AdSNQ",
-            "performative male.jpeg": "1BmX7moKdp-JlBcAMqanxGNX2tKwQzBIT",
-            "rodneys pto.jpeg": "1tKU_meCN99K1TG-RDGS5raDCED5oG4i-",
-            "switch charger.jpeg": "16ZAxIr0BQ8nabHYe5Nyqd-ETQcQpwLm3",
-            "taylor piss.jpeg": "1yQwNx_dEptnbs730yx1chsUAIcT-fxQw",
-            "true wanker.jpeg": "1CXNdxz710NlPy7656Kuu8THO86FHL_K5",
-            "wolf cycle.jpg": "1lw2l_oIhkb8K2SBZr5EiwGfUMiQf6vzF",
-            "alan turing.jpg": "1cf--Z_3FHiIlVRf6IYLipLd3WuYGqPF5",
-            "no fear.jpeg": "1Wnq2gB-f6KBfkegwAc2BuMmkMcrVPp6B",
-            "old friends.jpeg": "135-SvagxqsbbAv7EjK811Fm2aGxuMa8T",
-            "radiohead zzz.jpeg": "1YnfRIERBDEtIV1sa_uuN1LuhKjmbpOUU",
-            "team meeting.jpeg": "1Dvhw0sxkqWgMdjmBEj6NtvCzgPpEO1sS",
-            "conclusion paragraph.jpeg": "1w8OMhaE1uaaZp4NcZj14CbTlWjAayhlm",
-            "dominos suspension.jpeg": "1cwROnWWSvj4myD2-JkOxn26llXbU5BFs",
-            "habemos windows.jpeg": "1vlGhIL3cExc1yNXByuCxOdJ26yyU1Qal",
-            "i love ai.jpg": "1Iop-iwau7g4uxaqyT-c7LQDqAP5iNKzB",
-            "jacking trades.jpeg": "1nmyzD-SRmBP0twSBG4ahiPjwKoumZqH9",
-            "milky keith.jpeg": "1cMcTltvT6pbBB8O3YjeGrcuKHocG0oC-",
-            "nice haircut.jpeg": "1eNSgcCBQjJSZN8h8-Vs1hc4o5EAHJTZ9",
-            "penis size.jpeg": "10If9h5Q4QDmOJKjULRrEVh48xzCfL06q",
-            "probiotic pride.jpeg": "13sMFTU5aQG_17QDcMpKPfkvEKJVD78DF",
-            "ten years.jpeg": "1Z7Oxx6OkumHYgqo_HALlDIipsHEFaWQF",
-            "thirsty son.jpeg": "1emmSkiOtnJVYXvOo1SWk0FqDFjd1JkVx",
-            "time traveller.jpg": "1QDj01ZOsbwDzURTabKB12l8pyTjLDLdR",
-            "timothy bike.jpeg": "1pkcALFQTc6zJ8YRrXcl-s5UUPNsYdl-5",
-            "war timeline.jpeg": "1OaWecGTBEfBCws53loH6SbUsyp4Bz9Yz",
-            "whatsapp status.jpeg": "1SW7vbjx4512FGqe0CXFh_4nah6ai6QQG",
-            "y2k revival.jpeg": "1Go4Pn0WUid5VUo9NT_WRiWeTndN1IIcr"
-        };
+<style>
+#lb{position:fixed;inset:0;z-index:9;background:rgb(0 0 0/.82);display:grid;place-items:center;padding:16px}
+#lb[hidden]{display:none}
+.lbc{background:var(--card);border-radius:14px;width:min(560px,100%);max-height:92vh;overflow:auto;padding:14px;position:relative}
+.lbc img{display:block;width:100%;max-height:62vh;object-fit:contain;border-radius:8px;background:#000}
+.lbc h3{margin:12px 0 4px;font-size:20px}
+.lbc ul{margin:0;padding-left:1.1em;font-size:15px}
+#lbx{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:22px;cursor:pointer}
+</style>
+<div id="lb" hidden><div class="lbc" role="dialog" aria-modal="true" aria-labelledby="lbt"><button id="lbx" aria-label="Close">×</button><img id="lbi" alt=""><h3 id="lbt"></h3><p class="hint" id="lbn"></p><ul id="lbh"></ul></div></div>
 
-        const MATCHUPS = [
-            {p1: "de cuckstoel.jpeg", p2: "sea monkeys.jpg"},
-            {p1: "trust your gut.jpg", p2: "woke left.jpg"},
-            {p1: "macron yugiyoh.jpg", p2: "long day.jpg"},
-            {p1: "sedan hussein.jpeg", p2: "shampoo pig.jpeg"},
-            {p1: "milf cereal.jpg", p2: "snoopy mug.jpg"},
-            {p1: "google streetview.jpeg", p2: "suicide tea.jpeg"},
-            {p1: "come outside.jpeg", p2: "moon denial.jpg"},
-            {p1: "whatsapp status.jpeg", p2: "four beers.jpg"},
-            {p1: "dominos suspension.jpeg", p2: "lassi fantasy.jpg"},
-            {p1: "hijab tank.jpg", p2: "gay cables.jpeg"},
-            {p1: "butter dog.jpeg", p2: "dice roll.jpeg"},
-            {p1: "kebab animal.jpg", p2: "happy q4.jpeg"},
-            {p1: "delivery weather.jpeg", p2: "jimbos dad.jpeg"},
-            {p1: "role play.jpg", p2: "blue garfield.jpg"},
-            {p1: "jacking trades.jpeg", p2: "snack time.jpeg"},
-            {p1: "soup sucks.jpg", p2: "no gf.jpeg"}
-        ];
+<script>
+{
+const M=["de cuckstoel","sea monkeys","trust your gut","woke left","macron yugiyoh","long day","sedan hussein","shampoo pig","milf cereal","snoopy mug","google streetview","suicide tea","come outside","moon denial","whatsapp status","four beers","dominos suspension","lassi fantasy","hijab tank","gay cables","butter dog","dice roll","kebab animal","happy q4","delivery weather","jimbos dad","role play","blue garfield","jacking trades","snack time","soup sucks","no gf"];
+const S32=[[3,6],[1,8],[3,6],[7,2],[5,4],[3,6],[6,2],[2,6],[3,5],[2,6],[5,2],[4,3],[3,5],[2,6],[7,1],[5,4]];
+const S16=[[3,6],[5,4],[5,4],[5,3],[5,4],[5,4],[2,5],[6,1]];
+const SQ=[[5,4],[3,5],[5,3],[3,5]];
+const TITLE={"woke left":"The woke left?","come outside":"Ten Thousand Mosquitoes","lassi fantasy":"Every man has 2 fantasies","jacking trades":"Jack off all trades"};
+const RN={r32:"Round of 32",r16:"Round of 16",qf:"Quarter-final"};
+const play=(L,S,rd)=>{const ms=[],w=[];S.forEach(([x,y],i)=>{const a=L[2*i],b=L[2*i+1];ms.push({a,b,x,y,rd});w.push(x>y?a:b)});return [ms,w]};
+const [m32,w32]=play(M,S32,"r32"),[m16,w16]=play(w32,S16,"r16"),[mq,F]=play(w16,SQ,"qf");
+const hist={};
+for(const m of [...m32,...m16,...mq]){(hist[m.a]??=[]).push({rd:m.rd,o:m.b,u:m.x,t:m.y});(hist[m.b]??=[]).push({rd:m.rd,o:m.a,u:m.y,t:m.x})}
+const cap=n=>n.charAt(0).toUpperCase()+n.slice(1);
+const src=(n,s)=>`img/${n.replace(/ /g,"-")}-${s||"l"}.jpg`;
+const $=id=>document.getElementById(id);
 
-        function getImageUrl(filename) {
-            const fileId = IMAGE_MAPPING[filename];
-            return fileId ? `https://lh3.googleusercontent.com/d/${fileId}` : null;
-        }
+/* ballot cards */
+$("cards").innerHTML=F.map(n=>`<article class="c" data-c="${n}">
+<button class="pic" data-n="${n}" aria-label="Enlarge ${cap(n)}"><img src="${src(n,"l")}" alt="${TITLE[n]} meme"></button>
+<span class="stamp st1" aria-hidden="true">1ST</span><span class="stamp st2" aria-hidden="true">2ND</span>
+<h3>${TITLE[n]}</h3><p class="path">Beat ${hist[n].map(h=>`${cap(h.o)} ${h.u}–${h.t}`).join(" · ")}</p>
+<div class="rk"><button data-pick="${n}" data-r="1" aria-pressed="false">1st</button><button data-pick="${n}" data-r="2" aria-pressed="false">2nd</button></div></article>`).join("");
 
-        class Tournament {
-            constructor() {
-                this.rounds = {
-                    r32: [],
-                    r16: [],
-                    qf: [],
-                    sf: [],
-                    final: null
-                };
-                this.initializeTournament();
-            }
+/* bracket */
+const team=(n,s,w)=>`<button class="t${w?" w":""}" data-n="${n}"><img src="${src(n,"t")}" alt="" loading="lazy"><span>${cap(n)}</span><b>${s}</b></button>`;
+const col=(lab,ms,cls)=>`<div class="col ${cls}"><h4>${lab}</h4><div class="ms">${ms.map(m=>`<div class="m">${team(m.a,m.x,m.x>m.y)}${team(m.b,m.y,m.y>m.x)}</div>`).join("")}</div></div>`;
+$("br").innerHTML=col("Round of 32",m32.slice(0,8),"")+col("Round of 16",m16.slice(0,4),"big")+col("Quarter-finals",mq.slice(0,2),"big")+
+`<div class="col mid"><h4>Final four</h4><div class="ms"><div class="ff">${F.map(n=>`<button data-n="${n}" aria-label="${cap(n)}"><img src="${src(n,"t")}" alt=""></button>`).join("")}</div><div class="champ" id="champ">Semis and final<br>decided by this vote</div></div></div>`+
+col("Quarter-finals",mq.slice(2),"big rs")+col("Round of 16",m16.slice(4),"big rs")+col("Round of 32",m32.slice(8),"rs");
 
-            initializeTournament() {
-                this.rounds.r32 = [
-                    {p1: MATCHUPS[0].p1, p2: MATCHUPS[0].p2, s1: 3, s2: 6},
-                    {p1: MATCHUPS[1].p1, p2: MATCHUPS[1].p2, s1: 1, s2: 8},
-                    {p1: MATCHUPS[2].p1, p2: MATCHUPS[2].p2, s1: 3, s2: 6},
-                    {p1: MATCHUPS[3].p1, p2: MATCHUPS[3].p2, s1: 7, s2: 2},
-                    {p1: MATCHUPS[4].p1, p2: MATCHUPS[4].p2, s1: 5, s2: 4},
-                    {p1: MATCHUPS[5].p1, p2: MATCHUPS[5].p2, s1: 3, s2: 6},
-                    {p1: MATCHUPS[6].p1, p2: MATCHUPS[6].p2, s1: 6, s2: 2},
-                    {p1: MATCHUPS[7].p1, p2: MATCHUPS[7].p2, s1: 2, s2: 6},
-                    {p1: MATCHUPS[8].p1, p2: MATCHUPS[8].p2, s1: 3, s2: 5},
-                    {p1: MATCHUPS[9].p1, p2: MATCHUPS[9].p2, s1: 2, s2: 6},
-                    {p1: MATCHUPS[10].p1, p2: MATCHUPS[10].p2, s1: 5, s2: 2},
-                    {p1: MATCHUPS[11].p1, p2: MATCHUPS[11].p2, s1: 4, s2: 3},
-                    {p1: MATCHUPS[12].p1, p2: MATCHUPS[12].p2, s1: 3, s2: 5},
-                    {p1: MATCHUPS[13].p1, p2: MATCHUPS[13].p2, s1: 2, s2: 6},
-                    {p1: MATCHUPS[14].p1, p2: MATCHUPS[14].p2, s1: 7, s2: 1},
-                    {p1: MATCHUPS[15].p1, p2: MATCHUPS[15].p2, s1: 5, s2: 4}
-                ];
+/* lightbox */
+let lastFocus=null;
+const openLB=n=>{lastFocus=document.activeElement;$("lbi").src=src(n,"l");$("lbi").alt=cap(n);
+$("lbt").textContent=TITLE[n]||cap(n);$("lbn").textContent=F.includes(n)?"Finalist":"";
+$("lbh").innerHTML=hist[n].map(h=>`<li>${RN[h.rd]}: ${h.u>h.t?"beat":"lost to"} ${cap(h.o)}, ${h.u}–${h.t}</li>`).join("");$("lb").hidden=false;$("lbx").focus()};
+const closeLB=()=>{$("lb").hidden=true;lastFocus?.focus?.()};
+$("lb").addEventListener("click",e=>{if(e.target.id==="lb"||e.target.id==="lbx")closeLB()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("lb").hidden)closeLB()});
 
-                this.rounds.r16 = [
-                    {p1: null, p2: null, s1: 3, s2: 6},
-                    {p1: null, p2: null, s1: 5, s2: 4},
-                    {p1: null, p2: null, s1: 5, s2: 4},
-                    {p1: null, p2: null, s1: 5, s2: 3},
-                    {p1: null, p2: null, s1: 5, s2: 4},
-                    {p1: null, p2: null, s1: 5, s2: 4},
-                    {p1: null, p2: null, s1: 2, s2: 5},
-                    {p1: null, p2: null, s1: 6, s2: 1}
-                ];
-                
-                for (let i = 0; i < 16; i++) {
-                    const match = this.rounds.r32[i];
-                    const winner = match.s1 > match.s2 ? match.p1 : match.p2;
-                    const r16MatchIdx = Math.floor(i / 2);
-                    if (i % 2 === 0) {
-                        this.rounds.r16[r16MatchIdx].p1 = winner;
-                    } else {
-                        this.rounds.r16[r16MatchIdx].p2 = winner;
-                    }
-                }
-
-                // ✅ UPDATED: QF scores now set
-                this.rounds.qf = [
-                    {p1: null, p2: null, s1: 5, s2: 4},
-                    {p1: null, p2: null, s1: 3, s2: 5},
-                    {p1: null, p2: null, s1: 5, s2: 3},
-                    {p1: null, p2: null, s1: 3, s2: 5}
-                ];
-                
-                for (let i = 0; i < 8; i++) {
-                    const match = this.rounds.r16[i];
-                    if (match.s1 !== null && match.s2 !== null && match.s1 !== match.s2) {
-                        const winner = match.s1 > match.s2 ? match.p1 : match.p2;
-                        const qfMatchIdx = Math.floor(i / 2);
-                        if (i % 2 === 0) {
-                            this.rounds.qf[qfMatchIdx].p1 = winner;
-                        } else {
-                            this.rounds.qf[qfMatchIdx].p2 = winner;
-                        }
-                    }
-                }
-
-                for (let i = 0; i < 2; i++) {
-                    this.rounds.sf.push({p1: null, p2: null, s1: null, s2: null});
-                }
-                this.rounds.final = {p1: null, p2: null, s1: null, s2: null};
-
-                // ✅ NEW: Advance QF winners into SF slots
-                for (let i = 0; i < 4; i++) {
-                    const match = this.rounds.qf[i];
-                    if (match.s1 !== null && match.s2 !== null && match.s1 !== match.s2) {
-                        const winner = match.s1 > match.s2 ? match.p1 : match.p2;
-                        const sfMatchIdx = Math.floor(i / 2);
-                        if (i % 2 === 0) {
-                            this.rounds.sf[sfMatchIdx].p1 = winner;
-                        } else {
-                            this.rounds.sf[sfMatchIdx].p2 = winner;
-                        }
-                    }
-                }
-            }
-
-            setScore(round, matchIdx, team, score) {
-                const match = round === 'final' ? this.rounds[round] : this.rounds[round][matchIdx];
-                if (team === 1) {
-                    match.s1 = score;
-                } else {
-                    match.s2 = score;
-                }
-
-                if (match.s1 !== null && match.s2 !== null && match.s1 !== match.s2) {
-                    this.advanceWinner(round, matchIdx);
-                }
-            }
-
-            advanceWinner(round, matchIdx) {
-                const match = round === 'final' ? this.rounds[round] : this.rounds[round][matchIdx];
-                const winner = match.s1 > match.s2 ? match.p1 : match.p2;
-
-                const roundOrder = ['r32', 'r16', 'qf', 'sf', 'final'];
-                const currentIdx = roundOrder.indexOf(round);
-                
-                if (currentIdx < roundOrder.length - 1) {
-                    const nextRound = roundOrder[currentIdx + 1];
-                    const nextMatchIdx = Math.floor(matchIdx / 2);
-                    const nextMatch = nextRound === 'final' ? this.rounds[nextRound] : this.rounds[nextRound][nextMatchIdx];
-                    
-                    if (matchIdx % 2 === 0) {
-                        nextMatch.p1 = winner;
-                    } else {
-                        nextMatch.p2 = winner;
-                    }
-                }
-            }
-
-            getChampion() {
-                const final = this.rounds.final;
-                if (final.s1 !== null && final.s2 !== null && final.s1 !== final.s2) {
-                    return final.s1 > final.s2 ? final.p1 : final.p2;
-                }
-                return null;
-            }
-
-            reset() {
-                this.rounds.r32 = [];
-                this.rounds.r16 = [];
-                this.rounds.qf = [];
-                this.rounds.sf = [];
-                this.rounds.final = null;
-                this.initializeTournament();
-            }
-        }
-
-        const tournament = new Tournament();
-
-        function renderMatch(match, round, matchIdx) {
-            const hasScores = match.s1 !== null && match.s2 !== null;
-            const winner = hasScores && match.s1 !== match.s2 ? (match.s1 > match.s2 ? 1 : 2) : null;
-
-            const img1 = match.p1 ? getImageUrl(match.p1) : null;
-            const img2 = match.p2 ? getImageUrl(match.p2) : null;
-            const name1 = match.p1 ? match.p1.replace(/\.(jpg|jpeg|png)$/i, '') : 'TBD';
-            const name2 = match.p2 ? match.p2.replace(/\.(jpg|jpeg|png)$/i, '') : 'TBD';
-            
-            const showNames = round === 'r32';
-
-            return `
-                <div class="match">
-                    <div class="team ${winner === 1 ? 'winner' : winner === 2 ? 'loser' : ''}" 
-                         onclick="promptScore('${round}', ${matchIdx}, 1)">
-                        <div class="team-content">
-                            ${img1 ? `<img src="${img1}" alt="${name1}" class="team-image">` : ''}
-                            ${showNames ? `<span class="team-name">${name1}</span>` : ''}
-                        </div>
-                        <span class="team-score">${match.s1 !== null ? match.s1 : '-'}</span>
-                    </div>
-                    <div class="team ${winner === 2 ? 'winner' : winner === 1 ? 'loser' : ''}" 
-                         onclick="promptScore('${round}', ${matchIdx}, 2)">
-                        <div class="team-content">
-                            ${img2 ? `<img src="${img2}" alt="${name2}" class="team-image">` : ''}
-                            ${showNames ? `<span class="team-name">${name2}</span>` : ''}
-                        </div>
-                        <span class="team-score">${match.s2 !== null ? match.s2 : '-'}</span>
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderRound(matches, roundName, label) {
-            return `
-                <div class="round ${roundName}">
-                    <div class="round-label">${label}</div>
-                    ${matches.map((m, i) => renderMatch(m, roundName, i)).join('')}
-                </div>
-            `;
-        }
-
-        function renderConnector(numMatches) {
-            let html = '<div class="connector">';
-            for (let i = 0; i < numMatches / 2; i++) {
-                html += `
-                    <div class="connector-pair">
-                        <div class="connector-line"></div>
-                        <div class="connector-line"></div>
-                    </div>
-                `;
-            }
-            html += '</div>';
-            return html;
-        }
-
-        function renderFinalConnector() {
-            return '<div class="connector"><div class="connector-line"></div></div>';
-        }
-
-        function render() {
-            const champion = tournament.getChampion();
-            const bracketHTML = `
-                <div class="bracket-side">
-                    ${renderRound(tournament.rounds.r32.slice(0, 8), 'r32', 'Round of 32')}
-                    ${renderConnector(8)}
-                    ${renderRound(tournament.rounds.r16.slice(0, 4), 'r16', 'Round of 16')}
-                    ${renderConnector(4)}
-                    ${renderRound(tournament.rounds.qf.slice(0, 2), 'qf', 'Quarter Finals')}
-                    ${renderConnector(2)}
-                    ${renderRound([tournament.rounds.sf[0]], 'sf', 'Semi Finals')}
-                    ${renderFinalConnector()}
-                </div>
-
-                <div class="final-container">
-                    <div class="final-match">
-                        <div class="final-label">Final</div>
-                        ${renderMatch(tournament.rounds.final, 'final', 0)}
-                        ${champion ? `<div class="champion-badge">🏆 Champion: ${champion.replace(/\.(jpg|jpeg|png)$/i, '')}</div>` : ''}
-                    </div>
-                </div>
-
-                <div class="bracket-side">
-                    ${renderFinalConnector()}
-                    ${renderRound([tournament.rounds.sf[1]], 'sf', 'Semi Finals')}
-                    ${renderConnector(2)}
-                    ${renderRound(tournament.rounds.qf.slice(2, 4), 'qf', 'Quarter Finals')}
-                    ${renderConnector(4)}
-                    ${renderRound(tournament.rounds.r16.slice(4, 8), 'r16', 'Round of 16')}
-                    ${renderConnector(8)}
-                    ${renderRound(tournament.rounds.r32.slice(8, 16), 'r32', 'Round of 32')}
-                </div>
-            `;
-
-            document.getElementById('bracket').innerHTML = bracketHTML;
-        }
-
-        function promptScore(round, matchIdx, team) {
-            const match = round === 'final' ? tournament.rounds[round] : tournament.rounds[round][matchIdx];
-            const teamName = team === 1 ? match.p1 : match.p2;
-            
-            if (!teamName) {
-                alert('This team has not been determined yet!');
-                return;
-            }
-
-            const score = prompt(`Enter score for ${teamName}:`, match[`s${team}`] !== null ? match[`s${team}`] : '');
-            
-            if (score !== null && score !== '') {
-                const numScore = parseInt(score);
-                if (!isNaN(numScore) && numScore >= 0) {
-                    tournament.setScore(round, matchIdx, team, numScore);
-                    render();
-                } else {
-                    alert('Please enter a valid number!');
-                }
-            }
-        }
-
-        function resetTournament() {
-            if (confirm('Are you sure you want to reset the entire tournament?')) {
-                tournament.reset();
-                render();
-            }
-        }
-
-        render();
-    </script>
+/* state */
+const URL_="PASTE_WEB_APP_URL_HERE";
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let voter=store.get("moty26-voter");
+if(!voter){voter=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).toLowerCase();store.set("moty26-voter",voter)}
+const sel={1:null,2:null};let saved=false,dirty=false,closed=false,busy=false;
+try{const v=JSON.parse(store.get("moty26-vote")||"null");if(v&&F.includes(v.first)){sel[1]=v.first;sel[2]=F.includes(v.second)&&v.second!==v.first?v.second:null;saved=true}}catch(e){}
+const say=t=>{$("st").textContent=t};
+const mine=()=>`${TITLE[sel[1]]} 1st${sel[2]?`, ${TITLE[sel[2]]} 2nd`:""}`;
+function paint(){
+  document.querySelectorAll(".c").forEach(c=>{const n=c.dataset.c;c.classList.toggle("s1",sel[1]===n);c.classList.toggle("s2",sel[2]===n);
+    c.querySelectorAll("[data-pick]").forEach(b=>b.setAttribute("aria-pressed",String(sel[b.dataset.r]===n)))});
+  $("ballot").classList.toggle("shut",closed);
+  $("go").disabled=!sel[1]||busy||(saved&&!dirty)||closed;
+  $("go").textContent=saved?"Update my vote":"Cast my vote";
+}
+document.addEventListener("click",e=>{
+  const p=e.target.closest("[data-pick]");
+  if(p){if(closed)return;const n=p.dataset.pick,r=p.dataset.r,o=r==="1"?"2":"1";
+    if(sel[r]===n)sel[r]=null;else{if(sel[o]===n)sel[o]=null;sel[r]=n}
+    dirty=true;paint();say(sel[1]?(saved?"Changes not sent yet.":"Ready when you are."):"Pick a 1st choice to vote.");return}
+  const z=e.target.closest("[data-n]");if(z)openLB(z.dataset.n);
+});
+async function send(body){
+  try{const r=await fetch(URL_,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body});return await r.json()}
+  catch(e){await fetch(URL_,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body});return {ok:true,blind:true}}
+}
+$("go").addEventListener("click",async()=>{
+  if(!sel[1]||closed)return;busy=true;paint();say("Sending…");
+  try{const res=await send(JSON.stringify({voter,first:sel[1],second:sel[2]||""}));
+    if(res&&res.ok){saved=true;dirty=false;store.set("moty26-vote",JSON.stringify({first:sel[1],second:sel[2]}));say(`Vote sent: ${mine()}. You can change it until voting closes.`)}
+    else if(res&&res.reason==="closed"){closed=true;say("Sorry, voting has closed.")}
+    else say("That vote wasn't accepted. Reload the page and try again.")}
+  catch(e){say("Couldn't send your vote. Check your connection and try again.")}
+  busy=false;paint();
+});
+if(saved)say(`You've voted: ${mine()}. You can change it until voting closes.`);
+paint();
+if(!/^https:\/\/script\.google\.com\//.test(URL_)){closed=true;paint();say("Voting opens shortly. Check back soon!")}
+else fetch(URL_).then(r=>r.json()).then(d=>{if(d&&d.open===false){closed=true;paint();say("Voting has closed. Results coming soon!")}}).catch(()=>{});
+}
+</script>
 </body>
 </html>
