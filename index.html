@@ -156,7 +156,7 @@ $("lb").addEventListener("click",e=>{if(e.target.id==="lb"||e.target.id==="lbx")
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("lb").hidden)closeLB()});
 
 /* state */
-const URL_="PASTE_WEB_APP_URL_HERE";
+const URL_="https://script.google.com/macros/s/AKfycbzTjtWtU1igQ5zmDNx_B24FKH954cQfFmLKCAUoLgijHzF-wjjfpC5wRKfY8P872RsB/exec";
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let voter=store.get("moty26-voter");
 if(!voter){voter=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).toLowerCase();store.set("moty26-voter",voter)}
