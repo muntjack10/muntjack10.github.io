@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOTY 26 · The preliminary round</title>
+<meta name="description" content="Meme of the Year 2026, the preliminary round. Rate all 57 memes from Shit to Excellent meme; the top 32 go through to the knockout.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Same house style as MOTY 25: lassi yellow band, cola red accent, near-black ink; Anton + Archivo.
+   LAYOUT: yellow title band, a grid of meme cards each with four rating buttons, a sticky progress bar. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf8,#121110);--card:light-dark(#fff,#1d1b17);--ink:light-dark(#151412,#f4f1e8);--mut:light-dark(#5d5a52,#aaa598);--line:light-dark(#e4e0d4,#36332c);--y:#ffc72c;--r:#e2261d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;letter-spacing:.01em}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 8px}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.hint{color:var(--mut);font-size:14px;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{background:var(--y);color:#151412;padding-bottom:clamp(20px,3vw,36px)}
+.top h1{font-size:clamp(60px,10vw,120px);line-height:.9;margin:0;text-transform:uppercase}
+.top p{margin:10px 0 0;font-size:17px;max-width:64ch}
+.top .sub{font-weight:800;font-size:clamp(18px,2.4vw,24px);margin-top:6px}
+@media(min-width:960px){.top .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 48px;align-items:end}.top h1{grid-row:span 3}.top .sub{margin:0}}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:15px;padding:0;list-style:none}
+.key b{display:inline-block;min-width:1.6em;text-align:center;border-radius:5px;background:#151412;color:var(--y);margin-right:4px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:clamp(12px,1.6vw,20px);margin-top:18px}
+.c{position:relative;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;transition:border-color .2s}
+.c[data-s="0"]{border-color:var(--mut)}.c[data-s="1"]{border-color:var(--ink)}.c[data-s="2"]{border-color:var(--y)}.c[data-s="3"]{border-color:var(--r)}
+.c.flash{animation:fl 1s}
+@keyframes fl{0%,60%{box-shadow:0 0 0 5px var(--r)}100%{box-shadow:0 0 0 0 transparent}}
+.pic{display:block;width:100%;height:300px;border:0;padding:0;border-radius:9px;overflow:hidden;background:#0d0c0b;cursor:zoom-in}
+.pic img{width:100%;height:100%;object-fit:contain;display:block}
+.c h3{margin:2px 2px 0;font-size:18px;line-height:1.2;display:flex;gap:8px;align-items:baseline}
+.c h3 small{font-size:12px;color:var(--mut);font-weight:600;font-variant-numeric:tabular-nums}
+.rt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}
+.rt button{min-height:44px;border-radius:9px;border:2px solid var(--line);background:transparent;font-weight:800;font-size:15px;cursor:pointer;line-height:1.15;padding:4px 6px}
+.rt button[aria-pressed=true][data-v="0"]{background:var(--mut);border-color:var(--mut);color:var(--bg)}
+.rt button[aria-pressed=true][data-v="1"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.rt button[aria-pressed=true][data-v="2"]{background:var(--y);border-color:var(--y);color:#151412}
+.rt button[aria-pressed=true][data-v="3"]{background:var(--r);border-color:var(--r);color:#fff}
+
+.bar{position:sticky;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-top:2px solid var(--line);padding:10px max(5vw,16px)}
+.bar .in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.prog{flex:1 1 220px;display:flex;flex-direction:column;gap:4px}
+.prog span{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.meter{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--r);transition:width .2s}
+#next{min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:transparent;font-weight:600;cursor:pointer}
+#go{min-height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--r);color:#fff;font-weight:800;font-size:17px;cursor:pointer}
+#go:disabled{opacity:.45;cursor:not-allowed}
+#st{flex:1 1 100%;margin:0;font-size:14px}
+@media(max-width:600px){.bar{padding:8px 12px}.bar .in{gap:6px 10px}.prog{flex:1 1 0}#next{min-height:40px;padding:0 10px;font-size:14px}#go{min-height:44px;padding:0 14px;font-size:15px}#st{font-size:13px;line-height:1.3}.pic{height:260px}}
+.shut .rt,.shut #go,.shut #next{display:none}
+
+#lb{position:fixed;inset:0;z-index:9;background:rgb(0 0 0/.85);display:grid;place-items:center;padding:16px}
+#lb[hidden]{display:none}
+.lbc{background:var(--card);border-radius:14px;width:min(760px,100%);max-height:94vh;overflow:auto;padding:14px;position:relative}
+.lbc img{display:block;width:100%;max-height:72vh;object-fit:contain;border-radius:8px;background:#000}
+.lbc h3{margin:12px 0 0;font-size:20px}
+#lbx{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:22px;cursor:pointer;z-index:1}
+</style>
+</head>
+<body>
+
+<header class="band top"><div class="in">
+  <h1>MOTY 26</h1>
+  <p class="sub">Meme of the Year 2026 · The preliminary round</p>
+  <p>57 memes made the cut. Rate every one; each rating is worth the points below. The 32 memes with the most points go through to the knockout, seeded by their score.</p>
+  <ul class="key"><li><b>0</b>Shit</li><li><b>1</b>Ok</li><li><b>2</b>Good meme</li><li><b>3</b>Excellent meme</li></ul>
+</div></header>
+
+<main class="band" id="ballot"><div class="in">
+  <h2>Rate the memes</h2>
+  <p class="hint">Tap a picture to see it full size. Your ratings are saved on this device as you go, so you can stop and come back. The order is shuffled for each voter.</p>
+  <div class="grid" id="cards"></div>
+  <p class="hint" style="margin-top:16px">Ratings go to a private sheet only the organiser can see. One set each, please: sending again from the same browser replaces your earlier ratings.</p>
+</div></main>
+
+<div class="bar"><div class="in">
+  <div class="prog"><span id="cnt">0 of 57 rated</span><div class="meter"><i id="mt"></i></div></div>
+  <button id="next">Next unrated</button>
+  <button id="go" disabled>Send my ratings</button>
+  <p id="st" role="status"></p>
+</div></div>
+
+<div id="lb" hidden><div class="lbc" role="dialog" aria-modal="true" aria-labelledby="lbt"><button id="lbx" aria-label="Close">×</button><img id="lbi" alt=""><h3 id="lbt"></h3></div></div>
+
+<script>
+{
+/* Paste the Apps Script web app URL here once it is deployed (see moty26/SETUP.md). */
+const URL_="";
+
+const MEMES=[["beer-keys","Beer keys"],["autism-con","Autism-con"],["oops-sorry","Oops sorry"],["gar-licked-bread","Gar licked bread"],["bands-that-suck","Bands that suck"],["zen-garden","Zen garden"],["wmd","WMD"],["british-dudes","British dudes"],["2","\"2\""],["lemme-get-uhhhhh","Lemme get uhhhhh"],["art","Art"],["nuclear-family","Nuclear family"],["the-gun-gromit","The gun Gromit"],["it-s-complicated","It's complicated"],["no-crisps","No crisps"],["pro-life-chuck","Pro-life Chuck"],["partners","Partners"],["efficiency","Efficiency"],["sheepdog","Sheepdog"],["chemosynthetic-life","Chemosynthetic life"],["basswood-tree","Basswood tree"],["test-of-strength","Test of strength"],["multiple-causes","Multiple causes"],["hantavirus-cycle","Hantavirus cycle"],["stuart-executed","Stuart executed"],["my-canvas","My canvas"],["sergeant-pecker","Sergeant Pecker"],["kneel-for-the-cross","Kneel for the Cross"],["postal-service","Postal service"],["hyperlink-puppy","Hyperlink puppy"],["bosnian","Bosnian"],["i-ain-t-exactly","I ain't exactly"],["balkan-uncle-summer","Balkan uncle summer"],["prevent-a-recession","Prevent a recession"],["screw-stripping-machine","Screw-stripping machine"],["about-to-vacuum","About to vacuum"],["trump-recursion","Trump recursion"],["silence-ai-overview","Silence, AI Overview"],["kermit-s-spell","Kermit's spell"],["offside","Offside"],["chess-meta","Chess meta"],["oregon-trail","Oregon Trail"],["data-center","Data center"],["thames-water","Thames Water"],["offensive-boy","Offensive boy"],["warhammer-figure","Warhammer figure"],["daddy-s-heroin","Daddy's heroin"],["cheerleader","Cheerleader"],["master-and-commander","Master and Commander"],["larp","Larp"],["liver-success","Liver success"],["unpleasant-gradient","Unpleasant gradient"],["we-re-not-ready","We're not ready"],["opposite-of-ai","Opposite of AI"],["the-rory-stewart","The Rory Stewart"],["blind-spot","Blind spot"],["pen-machine","Pen machine"]];
+const LABELS=["Shit","Ok","Good meme","Excellent meme"];
+const N=MEMES.length,NAME=Object.fromEntries(MEMES);
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const src=(id,s)=>`img/${id}-${s}.jpg`;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* voter id + a per-voter shuffled order, both kept so a reload looks the same */
+let voter=store.get("moty26-prelim-voter");
+if(!voter){voter=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).toLowerCase();store.set("moty26-prelim-voter",voter)}
+let order;try{order=JSON.parse(store.get("moty26-prelim-order")||"null")}catch(e){}
+if(!Array.isArray(order)||order.length!==N||!order.every(id=>id in NAME)){
+  order=MEMES.map(m=>m[0]);for(let i=N-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+  store.set("moty26-prelim-order",JSON.stringify(order));
+}
+let sc={};try{sc=JSON.parse(store.get("moty26-prelim-draft")||"{}")||{}}catch(e){}
+for(const k in sc)if(!(k in NAME)||![0,1,2,3].includes(sc[k]))delete sc[k];
+let saved=store.get("moty26-prelim-sent")==="1",dirty=false,closed=false,busy=false;
+
+$("cards").innerHTML=order.map((id,i)=>`<article class="c" id="m-${id}" data-c="${id}">
+<button class="pic" data-z="${id}" aria-label="Enlarge ${esc(NAME[id])}"><img src="${src(id,"t")}" alt="${esc(NAME[id])} meme" loading="${i<6?"eager":"lazy"}" decoding="async"></button>
+<h3><small>${i+1}/${N}</small>${esc(NAME[id])}</h3>
+<div class="rt" role="group" aria-label="Rate ${esc(NAME[id])}">${LABELS.map((l,v)=>`<button data-r="${id}" data-v="${v}" aria-pressed="false">${l}</button>`).join("")}</div></article>`).join("");
+
+const done=()=>Object.keys(sc).length;
+const say=t=>{$("st").textContent=t};
+function paint(){
+  document.querySelectorAll(".c").forEach(c=>{const id=c.dataset.c;if(id in sc)c.dataset.s=sc[id];else delete c.dataset.s;
+    c.querySelectorAll("[data-r]").forEach(b=>b.setAttribute("aria-pressed",String(sc[id]===+b.dataset.v)))});
+  const d=done();$("cnt").textContent=`${d} of ${N} rated`;$("mt").style.width=`${d/N*100}%`;
+  $("ballot").classList.toggle("shut",closed);document.querySelector(".bar").classList.toggle("shut",closed);
+  $("go").disabled=d<N||busy||(saved&&!dirty)||closed;
+  $("go").textContent=saved?"Update my ratings":"Send my ratings";
+  $("next").hidden=d===N;
+}
+function status(){
+  if(closed)return;
+  const d=done();
+  if(saved&&!dirty)say("Your ratings are in. You can change them until the round closes.");
+  else if(d<N)say(`${N-d} still to rate. You can only send once every meme has a rating.`);
+  else say(saved?"Changes not sent yet.":"All rated. Send when you're ready.");
+}
+
+/* lightbox */
+let lastFocus=null;
+const openLB=id=>{lastFocus=document.activeElement;$("lbi").src=src(id,"l");$("lbi").alt=NAME[id];$("lbt").textContent=NAME[id];$("lb").hidden=false;$("lbx").focus()};
+const closeLB=()=>{$("lb").hidden=true;$("lbi").removeAttribute("src");lastFocus?.focus?.()};
+$("lb").addEventListener("click",e=>{if(e.target.id==="lb"||e.target.id==="lbx")closeLB()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("lb").hidden)closeLB()});
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-r]");
+  if(b){if(closed)return;const id=b.dataset.r,v=+b.dataset.v;
+    if(sc[id]===v)delete sc[id];else sc[id]=v;
+    store.set("moty26-prelim-draft",JSON.stringify(sc));dirty=true;paint();status();return}
+  const z=e.target.closest("[data-z]");if(z)openLB(z.dataset.z);
+});
+$("next").addEventListener("click",()=>{
+  const id=order.find(id=>!(id in sc));if(!id)return;const el=$("m-"+id);
+  el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});
+  el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");
+});
+
+async function send(body){
+  try{const r=await fetch(URL_,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body});return await r.json()}
+  catch(e){await fetch(URL_,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body});return {ok:true,blind:true}}
+}
+$("go").addEventListener("click",async()=>{
+  if(done()<N||closed)return;
+  if(!URL_){say("Preview mode: the sheet isn't connected yet, so nothing was sent.");return}
+  busy=true;paint();say("Sending…");
+  try{const res=await send(JSON.stringify({voter,scores:sc}));
+    if(res&&res.ok){saved=true;dirty=false;store.set("moty26-prelim-sent","1");status()}
+    else if(res&&res.reason==="closed"){closed=true;say("Sorry, the preliminary round has closed.")}
+    else say("Those ratings weren't accepted. Reload the page and try again.")}
+  catch(e){say("Couldn't send your ratings. Check your connection and try again.")}
+  busy=false;paint();
+});
+
+paint();status();
+if(!/^https:\/\/script\.google\.com\//.test(URL_)){
+  if(/[?&]preview\b/.test(location.search)){$("go").disabled=true;$("go").title="Preview: not connected to the sheet yet";say("Preview mode: ratings work, but nothing is sent until the sheet is connected.")}
+  else{closed=true;paint();say("Voting opens shortly. Check back soon!")}}
+else fetch(URL_).then(r=>r.json()).then(d=>{if(d&&d.open===false){closed=true;paint();say("The preliminary round has closed. The knockout is coming soon!")}}).catch(()=>{});
+}
+</script>
+</body>
+</html>
